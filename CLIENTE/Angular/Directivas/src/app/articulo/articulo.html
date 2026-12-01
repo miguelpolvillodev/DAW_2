@@ -1,0 +1,25 @@
+<h1>Componente Artículo</h1>
+<form>
+<label>Nombre </label>
+<input type="text" [(ngModel)]="nombre" name="nombre"><br><br>
+
+<label>Precio </label>
+<input type="number" [(ngModel)]="precio" name="precio"><br><br>
+
+<label>Unidades </label>
+<input type="number" [(ngModel)]="unidades" name="unidades"><br><br>
+
+<input type="button" value="Añadir artículo" (click)="crearArticulo()">
+</form>
+
+<h1>Lista Artículos</h1>
+<ul>
+    @for (a of articulos; track $index){
+        <li>{{$index}}</li>
+        <li>Nombre: {{a.nombre}}</li>
+        <li>Precio: {{a.precio}}</li>
+        <li>Unidades: {{a.unidades}}</li>
+        <br>
+    }
+
+</ul>

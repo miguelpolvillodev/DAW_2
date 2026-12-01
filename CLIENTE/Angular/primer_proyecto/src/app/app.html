@@ -76,7 +76,7 @@
 <p>Variable name del hijo -> {{valorHijo}}</p>
 
 
-<input type="text" [value]="numLibro">
 
 <app-datos-libro [numLibrosHijo]="numLibro" (selected)="mostrarTitulo($event)"></app-datos-libro>
-
+<input type="text" [(ngModel)]="numLibro" placeholder="1 o 2">
+<p>{{ tituloLibro }}</p>

@@ -1,0 +1,42 @@
+<h1>Alta Usuario</h1>
+<form>
+  <input type="text" placeholder="Nombre" name="nombre" [(ngModel)]="nombre" /><br /><br />
+  <input type="text" placeholder="Apellidos" name="apellidos" [(ngModel)]="apellidos" /><br /><br />
+  <button type="button" (click)="darAlta()">Añadir</button>
+</form>
+@if (mensaje != '') {
+  <p>{{ mensaje }}</p>
+} @else {
+  <p>Ninguna alta</p>
+}
+<hr />
+
+<h1>Array de interfaz persona</h1>
+<ul style="font-weight: bold">
+  @for (p of personas; track $index) {
+    <li>{{ $index }}</li>
+    <li>Nombre: {{ p.nombre }}</li>
+    <li>Apellidos: {{ p.apellidos }}</li>
+    <li>Edad: {{ p.edad }}</li>
+    <br />
+  }
+</ul>
+<hr />
+<h1>Mostrar mayores o igual a edad 30</h1>
+<ul>
+  @for (p of mayores30(); track $index) {
+    <li>{{ $index }}</li>
+    <li>Nombre: {{ p.nombre }}</li>
+    <li>Apellidos: {{ p.apellidos }}</li>
+    <li>Edad: {{ p.edad }}</li>
+  } @empty {
+    <li>No hay personas mayores de 30 años</li>
+  }
+</ul>
+<hr>
+<button type="button" (click)="botones($event)" value="A">A</button>
+<button type="button" (click)="botones($event)" value="B">B</button>
+<button type="button" (click)="botones($event)" value="C">C</button> <br>
+<p>{{mensajeBoton}}</p>
+<hr>
+<app-articulo></app-articulo>

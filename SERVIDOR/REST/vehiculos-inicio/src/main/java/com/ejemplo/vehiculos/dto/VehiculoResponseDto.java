@@ -1,5 +1,12 @@
 package com.ejemplo.vehiculos.dto;
 
-public record VehiculoResponseDto(Long id, String marca, String modelo, String matricula) {
+
+import jakarta.validation.constraints.NotNull;
+
+public record VehiculoResponseDto(Long id,
+		String marca,
+		String modelo,
+		@NotNull(message = "La matricula no puede ser nula")
+		String matricula) {
 
 }

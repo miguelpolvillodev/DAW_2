@@ -1,0 +1,13 @@
+<h1>Componente Hijo</h1>
+
+<p>Nombre Importado del padre {{nombrePadre}}</p>
+<p>Nota Importada del padre {{notaPadre}}</p>
+
+<label>Nombre</label>
+<input type="text" [(ngModel)]="nombreInHijo" placeholder="Introduce nombre..."> <br><br>
+
+<label>Nota</label>
+<input type="text" [(ngModel)]="notaInHijo" placeholder="Introduce nota..."> <br><br>
+
+<input type="button" value="Cambiar Nombre" (click)="enviarNombre($event)">
+<input type="button" value="Cambiar Nota" (click)="enviarNota($event)">

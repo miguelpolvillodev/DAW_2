@@ -1,0 +1,14 @@
+<label>Nombre</label>
+<input type="text" [(ngModel)]="nombreIn" placeholder="Introduce nombre..."> <br><br>
+
+<label>Nota</label>
+<input type="text" [(ngModel)]="notaIn" placeholder="Introduce nota..."> <br><br>
+
+<input type="button" value="Cambiar Nombre" (click)="cambiarNombre($event)">
+<input type="button" value="Cambiar Nota" (click)="cambiarNota($event)">
+
+<p>Nombre: {{nombre}}</p>
+<p>Nota: {{nota}}</p>
+<hr>
+<app-componente-hijo [nombrePadre]= "nombre" [notaPadre]="nota" (enviadoNombre)="recibirNombre($event)" (enviadoNota)="recibirNota($event)"></app-componente-hijo>
+<hr>

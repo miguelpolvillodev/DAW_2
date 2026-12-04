@@ -1,0 +1,17 @@
+<h1>Listado de Nombres de Héroes</h1>
+<ul>
+    @for (h of arrayHeroes; track $index) {
+    <li>{{h}}</li>
+    } @empty {
+        <li>No hay héroes</li>
+    }
+</ul>
+
+<input value="Borrar el último héroe" type="button" (click)="borrarUltimo()">
+
+@if (mensaje != "No se ha borrado nada") {
+    <p>{{mensaje}}</p>
+} @else{
+    <p>{{mensaje}}</p>
+}
+

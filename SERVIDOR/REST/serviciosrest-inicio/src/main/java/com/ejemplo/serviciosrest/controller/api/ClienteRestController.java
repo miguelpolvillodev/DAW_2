@@ -2,6 +2,8 @@ package com.ejemplo.serviciosrest.controller.api;
 
 import java.util.List;
 
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -19,29 +21,33 @@ public class ClienteRestController {
 
 	private final ClienteService clienteService;
 
-	ClienteRestController (ClienteService clienteService) {
+	ClienteRestController(ClienteService clienteService) {
 		this.clienteService = clienteService;
 	}
-	
+
 	private ClienteResponseDto aDto(Cliente c) {
-		return new ClienteResponseDto(c.getId(), c.getNombre(),
-				c.getEmail(), c.getTelefono());
+		return new ClienteResponseDto(c.getId(), c.getNombre(), c.getEmail(), c.getTelefono());
 	}
-	
+
 	@GetMapping
-	public List<ClienteResponseDto> listar() {
-        return clienteService.listaClientes().stream()
-                .map(this::aDto)
-                .toList();
-    }
-	
-	@GetMapping("/{id}")
-	public ClienteResponseDto obtener (@PathVariable Long id) {
-		return aDto(clienteService.buscaPorId(id));
+	public ResponseEntity<List<ClienteResponseDto>> listar() {
+		List<ClienteResponseDto> dtos = clienteService.listaClientes().stream().map(this::aDto).toList();
+
+		return ResponseEntity.ok(dtos);
 	}
-	
-	@PostMapping("/borrar/{id}")
-	public void borrarPorId( @PathVariable Long id) {
-		 clienteService.borra(id);
+
+	@GetMapping("/{id}")
+	public ResponseEntity<ClienteResponseDto> obtener(@PathVariable Long id) {
+		ClienteResponseDto clienteDto = aDto(clienteService.buscaPorId(id));
+
+		return ResponseEntity.ok(clienteDto);
+	}
+
+	@DeleteMapping("/borrar/{id}")
+	public ResponseEntity<Void> borrarPorId(@PathVariable Long id) {
+		clienteService.buscaPorId(id);
+		clienteService.borra(id);
+		return ResponseEntity.noContent().build();
+
 	}
 }

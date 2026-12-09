@@ -36,14 +36,19 @@ public class VehiculoRestController {
 
 	// TODOS LOS COCHES
 	@GetMapping
-	public List<VehiculoResponseDto> listar() {
-		return vehiculoService.listaVehiculos().stream().map(this::aDto).toList();
+	public ResponseEntity<List<VehiculoResponseDto>> listar() {
+		List<VehiculoResponseDto> dtos = vehiculoService.listaVehiculos()
+				.stream()
+				.map(this::aDto)
+				.toList();
+		return ResponseEntity.ok(dtos);
 	}
 
 	// UN SOLO COCHE
 	@GetMapping("/{id}")
-	public VehiculoResponseDto obtener(@PathVariable long id) {
-		return aDto(vehiculoService.buscaPorId(id));
+	public ResponseEntity<VehiculoResponseDto> obtener(@PathVariable long id) {
+		VehiculoResponseDto vehiculoDto = aDto(vehiculoService.buscaPorId(id));
+		return ResponseEntity.ok(vehiculoDto);
 	}
 
 	@DeleteMapping("/{id}")

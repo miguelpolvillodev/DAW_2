@@ -1,0 +1,5 @@
+<ul>
+  @for (p of (pokemonList$ | async)?.results; track $index) {
+    <li>{{$index + 1}} {{p.name}}</li>
+  }
+</ul>

@@ -1,0 +1,13 @@
+@if (planetasDetalle$ | async; as planeta) {
+    <h2>{{planeta.name}}</h2>
+     <p>Clima: {{ planeta.climate }}</p>
+  <p>Población: {{ planeta.population }}</p>
+}
+
+<ul class="list-group">
+     @for (p of (planetasDetalle$ | async)?.films; track $index) {
+        <li class="list-group-item">
+            {{p}}
+        </li>
+    }
+</ul>

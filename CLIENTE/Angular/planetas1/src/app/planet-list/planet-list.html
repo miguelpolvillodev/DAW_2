@@ -1,0 +1,7 @@
+<ul>
+     @for (p of (planetas$ | async)?.results; track $index) {
+        <li>
+            {{p.name}}
+        </li>
+    }
+</ul>

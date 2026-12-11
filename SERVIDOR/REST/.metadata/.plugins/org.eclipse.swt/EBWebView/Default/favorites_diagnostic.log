@@ -85,3 +85,12 @@
 2026-12-09 16:16:32.356: [INFO] BookmarksLoadDropped droppedNodes=0
 2026-12-09 16:16:32.356: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
 2026-12-09 17:27:16.805: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-10 17:26:08.284: [INFO] CurrentProfilePath: C:\Users\miguel.polvillo\Desktop\DAW2\DAW_2\SERVIDOR\REST\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
+2026-12-10 17:26:08.284: [INFO] Profiles total count: 1
+2026-12-10 17:26:08.284: [INFO] Profile: name=Perfil 1 path=C:\Users\miguel.polvillo\Desktop\DAW2\DAW_2\SERVIDOR\REST\.metadata\.plugins\org.eclipse.swt\EBWebView\Default lastActive=2026-12-03T17:28:11.168Z
+2026-12-10 17:26:08.284: [INFO] LastUsedProfileDir: C:\Users\miguel.polvillo\Desktop\DAW2\DAW_2\SERVIDOR\REST\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
+2026-12-10 17:26:08.284: [INFO] MostRecentlyActiveProfile: name=Perfil 1 path=C:\Users\miguel.polvillo\Desktop\DAW2\DAW_2\SERVIDOR\REST\.metadata\.plugins\org.eclipse.swt\EBWebView\Default lastActive=2026-12-03T17:28:11.168Z
+2026-12-10 17:26:08.284: [INFO] OnDoneLoading sync enabled: 0
+2026-12-10 17:26:08.284: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-10 17:26:08.284: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-10 17:26:08.284: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1

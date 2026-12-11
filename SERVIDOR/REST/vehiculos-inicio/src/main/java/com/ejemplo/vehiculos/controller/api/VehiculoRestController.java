@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
+import com.ejemplo.vehiculos.dto.VehiculoRequestDto;
 import com.ejemplo.vehiculos.dto.VehiculoResponseDto;
 import com.ejemplo.vehiculos.entity.Vehiculo;
 import com.ejemplo.vehiculos.service.VehiculoService;
@@ -59,7 +60,7 @@ public class VehiculoRestController {
 	}
 
 	@PostMapping
-	public ResponseEntity<VehiculoResponseDto> crear(@Valid @RequestBody VehiculoResponseDto dto){
+	public ResponseEntity<VehiculoResponseDto> crear(@Valid @RequestBody VehiculoRequestDto dto){
 		Vehiculo nuevo = Vehiculo.builder()
 				.modelo(dto.modelo())
 				.marca(dto.marca())
@@ -77,7 +78,7 @@ public class VehiculoRestController {
 	}
 	
 	@PutMapping("/{id}")
-	public ResponseEntity<VehiculoResponseDto> actualizar(@PathVariable long id, @RequestBody VehiculoResponseDto dto){
+	public ResponseEntity<VehiculoResponseDto> actualizar(@PathVariable long id, @RequestBody VehiculoRequestDto dto){
 		Vehiculo existente = vehiculoService.buscaPorId(id);
 		
 		existente.setMarca(dto.marca());
